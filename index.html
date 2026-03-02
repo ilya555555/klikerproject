@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>  
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=107065079', 'ym');
+
+    ym(107065079, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/107065079" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Космический Кликер: Эра Восхождения</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Экран загрузки -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">ЗАГРУЗКА КОСМИЧЕСКОГО КЛИКЕРА...</div>
+        <div style="margin-top: 20px; color: var(--secondary); text-align: center;">
+            <div>Версия 2.0.0</div>
+            <div style="font-size: 0.9rem; margin-top: 10px;">Подготовка галактических систем...</div>
+        </div>
+    </div>
+
+    <!-- Звездный фон -->
+    <div class="stars" id="stars"></div>
+    <div class="nebula"></div>
+    <!-- Модальное окно престижа -->
+    <div class="modal" id="prestigeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title"><i class="fas fa-star"></i> ПРЕСТИЖ</h2>
+                <button class="modal-close" id="closePrestigeModal"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="prestigeModalContent">
+                <!-- Контент будет заполнен через JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно галактики -->
+    <div class="modal" id="galaxyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title"><i class="fas fa-globe"></i> ГАЛАКТИЧЕСКАЯ КАРТА</h2>
+                <button class="modal-close" id="closeGalaxyModal"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="galaxyModalContent">
+                <!-- Контент будет заполнен через JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Шапка -->
+        <div class="header">
+            <h1 class="game-title">
+                <i class="fas fa-rocket"></i> Космический Кликер: Эра Восхождения
+            </h1>
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <div class="stat-label">Энергия</div>
+                    <div class="stat-value" id="energy">0</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">ЭПС</div>
+                    <div class="stat-value" id="eps">0</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Уровень</div>
+                    <div class="stat-value" id="level">1</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Престиж</div>
+                    <div class="stat-value" id="prestige">0</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Мульти</div>
+                    <div class="stat-value" id="multiplier">1x</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Основная игровая область -->
+        <div class="main-game">
+            <div>
+                <!-- Кликер -->
+                <div class="clicker-section">
+                    <h2 class="clicker-title">Генератор Сингулярности</h2>
+                    <div class="click-button-container">
+                        <button class="click-button" id="clickButton">
+                            <i class="fas fa-bolt"></i>
+                            <span>ВЫСВОБОДИТЬ ЭНЕРГИЮ</span>
+                            <div class="click-power" id="clickPower">+1 за клик</div>
+                        </button>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="levelProgress"></div>
+                        <div class="progress-text" id="levelProgressText">0%</div>
+                    </div>
+                    <p style="margin-top: 20px; color: var(--secondary); font-size: 1.1rem;">
+                        Кликайте для генерации энергии квантового синтеза. Улучшайте мощность и открывайте новые технологии!
+                    </p>
+                </div>
+
+                <!-- Ресурсы -->
+                <div class="resources-section">
+                    <h3 class="section-title"><i class="fas fa-gem"></i> Галактические Ресурсы</h3>
+                    <div class="tabs" id="resourceTabs">
+                        <button class="tab active" data-tab="basic">Основные</button>
+                        <button class="tab" data-tab="advanced">Продвинутые</button>
+                        <button class="tab" data-tab="exotic">Экзотические</button>
+                    </div>
+                    <div class="tab-content active" id="basicResources">
+                        <div class="resource-grid" id="resourcesGrid">
+                            <!-- Ресурсы будут добавлены через JavaScript -->
+                        </div>
+                    </div>
+                    <div class="tab-content" id="advancedResources">
+                        <!-- Продвинутые ресурсы будут добавлены через JavaScript -->
+                    </div>
+                    <div class="tab-content" id="exoticResources">
+                        <!-- Экзотические ресурсы будут добавлены через JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Автоматизация -->
+                <div class="automation-section">
+                    <h3 class="section-title"><i class="fas fa-robot"></i> Автоматизированные Системы</h3>
+                    <div id="automationGrid">
+                        <!-- Автоматизация будет добавлена через JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Улучшения -->
+            <div class="upgrades-section">
+                <h3 class="section-title"><i class="fas fa-arrow-up"></i> ИмпЕРИАЛЬНЫЕ УЛУЧШЕНИЯ</h3>
+                <div class="tabs" id="upgradeTabs">
+                    <button class="tab active" data-tab="click">Клики</button>
+                    <button class="tab" data-tab="production">Производство</button>
+                    <button class="tab" data-tab="multiplier">Мультипликаторы</button>
+                    <button class="tab" data-tab="special">Особые</button>
+                </div>
+                <div id="upgradesList">
+                    <!-- Улучшения будут добавлены через JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Боковая панель -->
+        <div class="sidebar">
+            <!-- Достижения -->
+            <div class="achievements-section">
+                <h3 class="section-title"><i class="fas fa-trophy"></i> Галактические Достижения</h3>
+                <div class="tabs">
+                    <button class="tab active" data-tab="achievements">Достижения</button>
+                    <button class="tab" data-tab="milestones">Вершины</button>
+                </div>
+                <div class="achievements-grid" id="achievementsGrid">
+                    <!-- Достижения будут добавлены через JavaScript -->
+                </div>
+            </div>
+
+            <!-- Исследования -->
+            <div class="research-section">
+                <h3 class="section-title"><i class="fas fa-flask"></i> Исследования</h3>
+                <div id="researchTree">
+                    <!-- Дерево исследований будет добавлено через JavaScript -->
+                </div>
+            </div>
+
+            <!-- Престиж -->
+            <div class="prestige-section">
+                <h3 class="section-title"><i class="fas fa-star"></i> Система Престижа</h3>
+                <div style="margin-bottom: 20px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                        <span>Текущие очки престижа:</span>
+                        <span class="stat-value" style="font-size: 1.5rem;" id="prestigePoints">0</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+                        <span>Мультипликатор:</span>
+                        <span class="stat-value" style="font-size: 1.5rem;" id="prestigeMultiplier">1x</span>
+                    </div>
+                    <button class="btn btn-warning" id="prestigeButton">
+                        <i class="fas fa-redo"></i> ПРЕСТИЖ
+                    </button>
+                    <button class="btn btn-info" id="prestigeShopButton">
+                        <i class="fas fa-shopping-cart"></i> Магазин Престижа
+                    </button>
+                </div>
+            </div>
+
+            <!-- Крафтинг -->
+            <div class="crafting-section">
+                <h3 class="section-title"><i class="fas fa-hammer"></i> Космический Крафтинг</h3>
+                <div id="craftingRecipes">
+                    <!-- Рецепты будут добавлены через JavaScript -->
+                </div>
+            </div>
+
+            <!-- События -->
+            <div class="events-section">
+                <h3 class="section-title"><i class="fas fa-bolt"></i> Космические События</h3>
+                <div id="currentEvents">
+                    <!-- Текущие события будут добавлены через JavaScript -->
+                </div>
+            </div>
+
+            <!-- Сохранение/Загрузка -->
+            <div class="save-section">
+                <h3 class="section-title"><i class="fas fa-save"></i> Система Сохранения</h3>
+                <button class="btn btn-success" id="saveButton">
+                    <i class="fas fa-save"></i> Сохранить Игру
+                </button>
+                <button class="btn btn-info" id="loadButton">
+                    <i class="fas fa-folder-open"></i> Загрузить Игру
+                </button>
+                <button class="btn btn-danger" id="resetButton">
+                    <i class="fas fa-skull-crossbones"></i> Сбросить Игру
+                </button>
+                <button class="btn" id="exportButton" style="background: linear-gradient(135deg, var(--quantum-violet), var(--nebula-purple));">
+                    <i class="fas fa-file-export"></i> Экспорт
+                </button>
+                <button class="btn" id="importButton" style="background: linear-gradient(135deg, var(--galaxy-orange), var(--warning));">
+                    <i class="fas fa-file-import"></i> Импорт
+                </button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
